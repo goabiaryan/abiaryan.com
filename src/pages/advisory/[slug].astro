@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import InquiryForm from "../../components/InquiryForm.astro";
 import { site } from "../../data/site";
 import { offers, capacity } from "../../data/advisory";
 
@@ -44,7 +43,14 @@ const jsonLd = {
       <p><a href="/advisory/">All offers</a></p>
     </div>
     <aside class="product-buy" id="pay">
-      <InquiryForm offer={offer.id} />
+      <div class="form">
+        <p class="label">Reach out</p>
+        <h2>Email me.</h2>
+        <p class="form-note">{capacity} Then we schedule.</p>
+        <a class="btn" href={`mailto:${site.email}?subject=${encodeURIComponent(offer.title)}`}>
+          {site.email}
+        </a>
+      </div>
     </aside>
   </section>
 </Base>

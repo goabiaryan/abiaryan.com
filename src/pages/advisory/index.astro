@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import InquiryForm from "../../components/InquiryForm.astro";
 import { site } from "../../data/site";
 import { offers, capacity } from "../../data/advisory";
 ---
@@ -38,7 +37,7 @@ import { offers, capacity } from "../../data/advisory";
               ))}
             </ul>
             <div class="cta-row">
-              <a class="btn" href={`/advisory/?offer=${item.id}#pay`}>
+              <a class="btn" href={`mailto:${site.email}?subject=${encodeURIComponent(item.title)}`}>
                 {item.cta}
               </a>
             </div>
@@ -50,12 +49,14 @@ import { offers, capacity } from "../../data/advisory";
 
   <section class="sell-pay" id="pay">
     <div class="sell-pay-copy">
-      <p class="label">Checkout</p>
-      <h2>Pay. Then we schedule.</h2>
+      <p class="label">Reach out</p>
+      <h2>Email me. Then we schedule.</h2>
       <p class="form-note">
-        Payment unlocks the calendar and the intake. I take only 2 clients a month.
+        {capacity} Write with the cluster, the fleet, or the datacenter question.
+      </p>
+      <p>
+        <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
       </p>
     </div>
-    <InquiryForm />
   </section>
 </Base>

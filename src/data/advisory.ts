@@ -44,7 +44,7 @@ export const offers: Offer[] = [
     finePrint:
       "Base scope up to 5 traces. Complex multi-cluster setups scoped and billed separately.",
     term: "One week",
-    cta: "Pay $5,000 & Schedule",
+    cta: "Email to schedule",
     summary:
       "A focused live review and written findings memo, scoped to 5 specific questions or traces you name.",
     items: [
@@ -68,9 +68,9 @@ export const offers: Offer[] = [
     mode: "subscription",
     priceNote: "Three-month minimum. Scoped to 2 concurrent engineering workstreams.",
     finePrint:
-      "Secures your seat. We kick off within 5 business days. If intake shows an irreconcilable scope mismatch, the payment is refunded immediately.",
+      "Secures your seat. We kick off within 5 business days. If intake shows an irreconcilable scope mismatch, I say so before any work starts.",
     term: "Three-month minimum",
-    cta: "Pay $10,000 / month to Secure Seat",
+    cta: "Email to secure a seat",
     summary:
       "A standing seat on the serving stack: compute economics, agentic systems, or both.",
     items: [
