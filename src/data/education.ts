@@ -11,8 +11,8 @@ type EducationItem = {
 export const education: EducationItem[] = [
   {
     year: "Now",
-    title: "Doctoral research, AI HPC distributed systems",
-    note: "SLO-aware inference optimization, hardware-aware compiler design, and a digital twin for energy optimization for bursty workloads.",
+    title: "Doctoral research in datacenter hardware-software co-design",
+    note: "Starting with power and energy for bursty inference. Aimed at production co-design at scale: thermals, memory, accelerators, and the serving stack under one tail-latency constraint.",
     blog: "/writing/ai-factory-dynamical-system/",
   },
   {

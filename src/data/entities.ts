@@ -6,6 +6,7 @@ export const author = {
   focus: [
     "LLM inference",
     "GPU engineering",
+    "datacenter hardware-software co-design",
     "distributed systems",
     "LLMOps",
     "Joule",

@@ -5,9 +5,9 @@ export const site = {
   description:
     "Hi, I am Abi. I build inference systems for data centers, neoclouds, and hyperscalers. Founder of Joule. I teach on Maven.",
   doctorate: {
-    title: "AI HPC distributed systems",
+    title: "Doctoral research in datacenter hardware-software co-design",
     statement:
-      "Doctoral research in AI HPC distributed systems: SLO-aware inference optimization, hardware-aware compiler design, and a digital twin for energy optimization for bursty workloads.",
+      "Doctoral research in datacenter hardware-software co-design. Power and thermals, memory, accelerators, and the serving stack designed as one system, under tail latency. Starting with power for bursty inference, aimed at production co-design at scale.",
   },
   joule:
     "Joule is an inference power economics engine that ties physical GPU energy to token throughput and SLO goodput.",
@@ -75,15 +75,23 @@ export const stack = [
 
 export const research: { title: string; note: string }[] = [
   {
-    title: "SLO-aware inference optimization",
-    note: "Latency contracts first. Energy and cost moves are not allowed to blow TTFT, TPOT, or the tail.",
+    title: "Power and thermals",
+    note: "LLM bursts spike power and hit thermal caps, and throughput becomes a facility problem. This is the lane I am in.",
   },
   {
-    title: "Hardware-aware compiler design",
-    note: "The compiler has to see the GPU in front of it: memory hierarchy, occupancy, and the serving loop, not a generic IR.",
+    title: "Memory and translation",
+    note: "Page tables and CXL still are not production-ready at datacenter scale. Translation overhead becomes the tail.",
   },
   {
-    title: "Phase-aware observability",
-    note: "Prefill and decode are different workloads. The twin has to see which phase is burning watts and which is blowing the tail.",
+    title: "Accelerators",
+    note: "The chip, the cache, and the scheduler have to share one model of the workload.",
+  },
+  {
+    title: "Datacenter lifecycle",
+    note: "Planning, TCO, and runtime power are still separate systems. The next datacenter treats site power as a control loop.",
+  },
+  {
+    title: "Production co-design",
+    note: "Hardware and software shipped against the same tail, the same watts, and the same workload, at hyperscale.",
   },
 ];

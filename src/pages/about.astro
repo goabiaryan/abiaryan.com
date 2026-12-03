@@ -10,7 +10,7 @@ import { volunteering } from "../data/speaking";
 
 <Base
   title="About"
-  description="Abi Aryan: AI Infrastructure Engineer, Joule founder, Maven instructor, Invited Expert and Faculty Member on AI Inferencing at Andreessen Horowitz Academy. Doctoral research in HPC distributed systems. Master's theses at NOVA IMS and LSE. The stack I teach: vLLM, SGLang, KV cache, CUDA, Kubernetes."
+  description="Abi Aryan: AI Infrastructure Engineer, Joule founder, Maven instructor, Invited Expert and Faculty Member on AI Inferencing at Andreessen Horowitz Academy. Doctoral research in datacenter hardware-software co-design. Master's theses at NOVA IMS and LSE. The stack I teach: vLLM, SGLang, KV cache, CUDA, Kubernetes."
   jsonLd={aboutJsonLd}
 >
   <section class="about-split">
@@ -34,11 +34,15 @@ import { volunteering } from "../data/speaking";
       to GPUs, network fabric, power, cooling, and data-center capacity.
     </p>
     <p>
-      I am a doctoral researcher in HPC distributed systems, studying SLO-aware
-      inference optimization and hardware-aware compiler design for supercomputers, and
-      developing a
+      Doctoral research in datacenter hardware-software co-design. An AI
+      datacenter fails at the boundary between the chip and the facility. Power and
+      thermals, memory, accelerators, and the serving stack have to be designed as
+      one system, under tail latency. I am starting with power. Bursty inference hits
+      thermal and power limits before it hits compute, so I am building a
       <a href="/writing/ai-factory-dynamical-system/">digital twin for LLM inference</a>
-      that lets operators manage energy while protecting latency SLOs.
+      that lets operators manage energy without breaking latency SLOs. The aim is
+      production co-design at scale: the same constraint in the compiler, the memory
+      system, the accelerator, and the datacenter lifecycle.
     </p>
     <p>
       I build, measure, research, write about, and teach these systems. I am an
@@ -94,8 +98,7 @@ import { volunteering } from "../data/speaking";
       <h2>Doctoral work</h2>
     </div>
     <p class="lede" style="margin-bottom: 0.6rem">
-      Doctoral research in AI HPC distributed systems: SLO-aware inference optimization,
-      hardware-aware compiler design, and a digital twin for energy optimization for bursty workloads.
+      The field has five lanes. My doctorate sits in the first and is aimed at the point where they meet.
     </p>
     <p class="note" style="margin-bottom: 1.6rem">
       <a href="/writing/ai-factory-dynamical-system/">Read blogpost</a>

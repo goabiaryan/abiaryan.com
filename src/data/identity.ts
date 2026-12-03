@@ -24,6 +24,7 @@ export const personJsonLd = {
     "LLMOps",
     "inference power economics engine",
     "AI inference engineering",
+    "datacenter hardware-software co-design",
     "digital twin",
     "SLO-aware inference",
     "hardware-aware compilers",
