@@ -76,22 +76,22 @@ export const stack = [
 export const research: { title: string; note: string }[] = [
   {
     title: "Power and thermals",
-    note: "LLM bursts spike power and hit thermal caps, and throughput becomes a facility problem. This is the lane I am in.",
+    note: "I am working on bursts that spike power, hit thermal caps, and turn throughput into a facility problem. I am developing a digital twin, a plant-level inference engine.",
   },
   {
     title: "Memory and translation",
-    note: "Page tables and CXL still are not production-ready at datacenter scale. Translation overhead becomes the tail.",
+    note: "I am working on memory translation at datacenter scale, where page tables and CXL make translation overhead the tail.",
   },
   {
     title: "Accelerators",
-    note: "The chip, the cache, and the scheduler have to share one model of the workload.",
+    note: "I am working on one model of the workload shared by the chip, the cache, and the scheduler. I am designing the next set of accelerators and inference chips.",
   },
   {
     title: "Datacenter lifecycle",
-    note: "Planning, TCO, and runtime power are still separate systems. The next datacenter treats site power as a control loop.",
+    note: "I am working on planning, cost, and runtime power as one control loop instead of three separate systems.",
   },
   {
     title: "Production co-design",
-    note: "Hardware and software shipped against the same tail, the same watts, and the same workload, at hyperscale.",
+    note: "I am working on production co-design at hyperscale: hardware and software held to the same tail, the same watts, and the same workload.",
   },
 ];
