@@ -5,6 +5,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import { rehypePlainMath } from "./src/lib/plain-math.mjs";
+import { isLegacyRedirect, legacyRedirects } from "./scripts/legacy-redirects.mjs";
 
 function walk(node, visit) {
   visit(node);
@@ -57,7 +58,10 @@ export default defineConfig({
   adapter: process.env.ASTRO_LOCAL ? undefined : netlify(),
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/404") && !page.includes("/advisory/thanks"),
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return !pathname.includes("/404") && !pathname.includes("/advisory/thanks") && !isLegacyRedirect(pathname);
+      },
       customPages: ["https://abiaryan.com/llms.txt", "https://abiaryan.com/llms-full.txt"],
       serialize(item) {
         const path = new URL(item.url).pathname;
@@ -82,16 +86,7 @@ export default defineConfig({
     }),
   ],
   redirects: {
-    "/posts/gpu-engineering": "/writing/llm-inference/",
-    "/posts/llm-evals": "/writing/llm-evals/",
-    "/posts/intro-llms": "/writing/intro-llms/",
-    "/posts/mlops-open-problems": "/writing/mlops-open-problems/",
-    "/posts/automl-problems-2019": "/writing/automl-problems/",
-    "/posts/automl-survey-2019": "/writing/automl-problems/",
-    "/posts/game-ai": "/writing/game-ai/",
-    "/posts/why-tensorlayer": "/writing/why-tensorlayer/",
-    "/posts/associative-memory": "/writing/associative-memory/",
-    "/teaching/": "/courses/",
+    ...Object.fromEntries(legacyRedirects),
     "/advisory/gpu": "/advisory/retainer/",
     "/advisory/agents": "/advisory/retainer/",
   },

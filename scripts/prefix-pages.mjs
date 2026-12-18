@@ -21,6 +21,8 @@ function relativeTo(file, absUrl) {
 
 const files = await walk(DIST);
 for (const file of files) {
+  // GitHub Pages serves 404.html at whatever URL was requested, so relative links chain forever.
+  if (path.relative(DIST, file).split(path.sep).join("/") === "404.html") continue;
   const html = await readFile(file, "utf8");
   const next = html.replace(/(href|src|action)="(\/[^"]*)"/g, (match, attr, url) => {
     if (url.startsWith("//")) return match;

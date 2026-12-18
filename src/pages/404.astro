@@ -3,6 +3,16 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Not found">
+  <script is:inline>
+    (function () {
+      var path = location.pathname;
+      try { path = decodeURIComponent(path); } catch (e) {}
+      var papers = {
+        "/assets/EMNLP Submission_Non-Anon.pdf": "https://arxiv.org/abs/2308.08061"
+      };
+      if (papers[path]) location.replace(papers[path]);
+    })();
+  </script>
   <section class="page">
     <p class="label">404</p>
     <h1>This path is cold.</h1>

@@ -6,8 +6,14 @@
   NODE_VERSION = "22"
 
 [[redirects]]
+  from = "/assets/EMNLP%20Submission_Non-Anon.pdf"
+  to = "https://arxiv.org/abs/2308.08061"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/posts/gpu-engineering"
-  to = "/writing/llm-inference/"
+  to = "/courses/"
   status = 301
 
 [[redirects]]
