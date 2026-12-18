@@ -588,9 +588,18 @@ p {
   max-width: 18em;
 }
 
+.page.courses .prose {
+  max-width: none;
+}
+
+.page.courses .prose figure {
+  max-width: 42rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
 .page.courses .impact-report {
-  max-width: 24rem;
-  margin-inline: auto;
+  max-width: 28rem;
 }
 
 .investigation h1 {
