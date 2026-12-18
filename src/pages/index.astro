@@ -1,11 +1,49 @@
 ---
 import Base from "../layouts/Base.astro";
 import Stack from "../components/Stack.astro";
+import { externalLinkAttrs } from "../lib/links";
 import { site } from "../data/site";
 import { essays } from "../data/maps";
 import { formatEssayDate } from "../data/essays";
 import { builds } from "../data/builds";
 import { reviews, mentoring } from "../data/reviews";
+
+const featured = [
+  {
+    mark: "#1",
+    line: "#1 in Portugal",
+    where: "AI & ML Engineering · Favikon",
+    href: "https://lnkd.in/p/eQ83FRF6",
+    tone: "portugal",
+  },
+  {
+    mark: "#1",
+    line: "#1 in Europe",
+    where: "GPU infrastructure · Favikon",
+    href: "https://lnkd.in/p/eQ83FRF6",
+    tone: "europe",
+  },
+  {
+    seal: "circle",
+    line: "Top 26 in '26",
+    where: "GenAI Careers · Out of 1M+ creators · Topmate",
+    href: "https://www.linkedin.com/posts/goabiaryan_im-in-topmates-top-26-in-26-for-genai-share-7539702120673898496-YY4e/",
+    tone: "topmate",
+  },
+  {
+    line: "Awesome GPU Engineering",
+    whereLead: "613 stars",
+    where: "86 forks · GitHub",
+    href: site.links.gpuengineeringRepo,
+    tone: "github",
+  },
+  {
+    line: "Top-rated inference expert",
+    where: "Fleet-grade systems design for the engineers · Maven",
+    href: site.links.mavenProfile,
+    tone: "maven",
+  },
+];
 ---
 
 <Base>
@@ -149,6 +187,59 @@ import { reviews, mentoring } from "../data/reviews";
           </p>
           <p class="note"><a href="/books/">See the books</a></p>
         </li>
+      </ul>
+    </section>
+
+    <section class="featured">
+      <h2>2026 Wrapped</h2>
+      <ul>
+        {
+          featured.map((item) => (
+            <li>
+              <a href={item.href} {...externalLinkAttrs(item.href)}>
+                <span class={`medal tone-${item.tone}`} aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    {
+                      item.seal === "circle" ? (
+                        <>
+                          <circle class="rim" cx="32" cy="32" r="29" />
+                          <circle class="disc" cx="32" cy="32" r="23.5" />
+                          <text class="medal-num stack" x="32" y="30" text-anchor="middle">
+                            26
+                          </text>
+                          <text class="medal-sub" x="32" y="44" text-anchor="middle">
+                            '26
+                          </text>
+                        </>
+                      ) : (
+                        <path
+                          class="point"
+                          d="M32.00 5.00L39.76 22.32L58.63 24.35L44.55 37.08L48.46 55.65L32.00 46.20L15.54 55.65L19.45 37.08L5.37 24.35L24.24 22.32Z"
+                        />
+                      )
+                    }
+                    {
+                      item.mark === "#1" && !item.line.startsWith(item.mark) && (
+                        <text class="cut" x="32" y="33.5" text-anchor="middle" dominant-baseline="central">
+                          #1
+                        </text>
+                      )
+                    }
+                  </svg>
+                </span>
+                {
+                  item.mark && !item.line.startsWith(item.mark) && (
+                    <span class:list={["mark", `tone-${item.tone}`, item.mark === "#1" && "in-star", item.nowrap && "nowrap"]}>
+                      {item.mark}
+                    </span>
+                  )
+                }
+                <span class="line">{item.line}</span>
+                <span class="where">{item.whereLead && <span class="keep">{item.whereLead}</span>}{item.whereLead ? ` · ${item.where}` : item.where}</span>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </section>
   </div>
