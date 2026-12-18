@@ -4,56 +4,108 @@ import { reviews } from "../data/reviews";
 import { site } from "../data/site";
 
 const flagshipWeeks = [
-  "Weeks 1–2: Naive Inference Servers & Inside vLLM: Compare llama.cpp, a hand-written FastAPI server, RelayServe, and LiteLLM under load. Break the naive server on streaming traffic, then dissect vLLM's scheduler, PagedAttention, and KV cache manager live on GPU.",
-  "Week 3: Build an Inference Engine From Scratch (smol-vllm): Implement core block allocation, slot appending, continuous batching, preemption, swapping, and prefix sharing in smol-vllm, then diff your engine directly against production vLLM.",
-  "Week 4: Inference Architecture & Production Bottlenecks: Map latency budgets, memory ceilings, and workload burstiness from single-node serving to multi-replica deployments.",
-  "Week 5: vLLM Gateway Tuning & Ray Parallelism: Run controlled A/B tests across chunked prefill, prefix caching, speculative decoding, and beam search behind nginx and FastAPI with Prometheus and Grafana. Scale across GPUs with Ray tensor, pipeline, data, context, and MoE expert parallelism under Locust load.",
-  "Week 6: Queue Control, Admission Control & Routing on k3s: Build an earliest-deadline-first queue with aging, reject unmeetable deadlines and >90% KV pressure at the gate, route by prefix overlap with Redis state, and operate k3s with HAMi GPU slicing, KEDA, and Mooncake.",
-  "Week 7: Disaggregated Prefill-Decode & Communication Plane: Separate prefill and decode across GPUs with CPU KV spill. Benchmark NVLink and NVSwitch against InfiniBand and RoCE, profile NCCL collectives, and move KV state with NIXL and Mooncake.",
-  "Week 8: GPU-to-Grid Datacenter Systems & Production Ship Path: Provision Lambda GPU infrastructure with Terraform and configure k3s, HAMi, KEDA, and the disaggregated gateway with Ansible. Implement systemd auto-healing, cluster resilience, and GPU-to-facility telemetry across spine-leaf fabrics (PFC, ECN), DCGM, Prometheus, Grafana, PUE, DCIM, and EPMS.",
-  "Week 9: Capstone Demo: Design, benchmark, and present an end-to-end production LLM inference system in a live final project demo.",
+  {
+    meta: "Week 01–02",
+    title: "Naive servers and inside vLLM",
+    note: "Compare llama.cpp, a hand-written FastAPI server, RelayServe, and LiteLLM under load. Break the naive server, then dissect vLLM's scheduler, PagedAttention, and KV cache manager on GPU.",
+  },
+  {
+    meta: "Week 03",
+    title: "Build an inference engine",
+    note: "Implement block allocation, continuous batching, preemption, swapping, and prefix sharing in smol-vllm, then diff it against production vLLM.",
+  },
+  {
+    meta: "Week 04",
+    title: "Architecture and bottlenecks",
+    note: "Map latency budgets, memory ceilings, and burstiness from a single node to a multi-replica deployment.",
+  },
+  {
+    meta: "Week 05",
+    title: "Gateway tuning and Ray",
+    note: "A/B test chunked prefill, prefix caching, speculative decoding, and beam search behind nginx and FastAPI. Scale with Ray tensor, pipeline, data, context, and expert parallelism.",
+  },
+  {
+    meta: "Week 06",
+    title: "Queues and routing on k3s",
+    note: "Earliest-deadline-first queues, reject what the cluster cannot meet, and route by prefix overlap. Operate k3s with HAMi, KEDA, and Mooncake.",
+  },
+  {
+    meta: "Week 07",
+    title: "Prefill, decode, and the fabric",
+    note: "Split prefill and decode, spill KV to CPU, and benchmark NVLink, InfiniBand, RoCE, NCCL, NIXL, and Mooncake.",
+  },
+  {
+    meta: "Week 08",
+    title: "GPU to grid",
+    note: "Provision Lambda with Terraform and the cluster with Ansible. Trace spine-leaf, DCGM, Prometheus, Grafana, PUE, DCIM, and EPMS.",
+  },
+  {
+    meta: "Week 09",
+    title: "Capstone",
+    note: "Design, benchmark, and present an end-to-end production LLM inference system.",
+  },
 ];
 
 const tokenWeeks = [
-  "Week 1: Token Economics: Quote AI work from a measured pilot instead of a guess. Sample 30–50 real tasks × 3–4 runs, run evals with Inspect AI, promptfoo, or Braintrust (Batch API at −50%), trace cost, turns, success, and human minutes with OpenTelemetry into Langfuse, Helicone, or Phoenix, and compute P50, mean, P90, and P99 cost per task in ClickHouse or DuckDB. Metering and quoting run through Stripe Billing, Metronome, or OpenMeter, re-priced on any model change.",
-  "Week 2: Caching and Budgets: Enforce budgets on the request path. An AI gateway (LiteLLM, Portkey, Envoy AI Gateway, Kong) checks a budget ledger per task, session, tenant, and day, and the agent runtime follows an escalation ladder: 50% check, 80% lower effort, 95% stop and return partial results. Prompt and KV caching (prompt caching, vLLM APC, LMCache, SGLang Radix), observability in Prometheus, Grafana, Langfuse, and OpenCost, and alerts plus a kill switch when P99 cost per task rises.",
-  "Week 3: Model Choice and Routing: Build cost-aware model routing. Rules first, then learned routing (RouteLLM, Not Diamond, LiteLLM Router) across model tiers, from small triage models to default and judgment tiers and a small self-hosted tier on vLLM or SGLang. A verifier (pytest, Pydantic, Guardrails AI, NeMo Guardrails) passes the response or escalates on failure, and an offline eval gate decides when to step down a tier or distill a small model.",
-  "Week 4: Agent Context, RAG, and Loop Control: Most burns are context that grows. Loop guards (call-hash, no-new-info, ledger, max_turns, max_budget_usd), context editing and compaction that cuts −84% tokens, tool search and MCP clients loading 3–5 tools per step (definition tokens from 55k to 8.7k), and sandbox filtering that returns 2k tokens instead of 150k. Case study: risk-gated PR review in CI, where deep review costs $15–25 per PR and ~40% of PRs go to quick review or are skipped.",
-  "Week 5: Where Inference Runs: Decide between managed APIs (Bedrock, Vertex AI, Azure Foundry) and a Kubernetes serving cluster, through an API or model gateway with budgets, rate limits, and fallbacks. Inference- and cache-aware routers (llm-d, NVIDIA Dynamo, KServe, SGLang router, Ray Serve), disaggregated prefill and decode pods (vLLM, SGLang, TensorRT-LLM, NIM), KV cache tiers from GPU HBM to CPU RAM, NVMe, and remote pools (LMCache, Mooncake, NIXL over RDMA), and autoscaling and observability with KEDA, Karpenter, DCGM, Prometheus, and Grafana.",
+  {
+    meta: "Week 01",
+    title: "Token economics",
+    note: "Quote from a measured pilot, not a guess. Sample real tasks, trace cost, and price P50 to P99 per task.",
+  },
+  {
+    meta: "Week 02",
+    title: "Caching and budgets",
+    note: "A gateway checks the budget before the call. Cache prompts and KV, then lower effort or stop as the ledger fills.",
+  },
+  {
+    meta: "Week 03",
+    title: "Model choice and routing",
+    note: "Route across model tiers, rules first. A verifier passes the answer or escalates, and an eval gate decides when to step down.",
+  },
+  {
+    meta: "Week 04",
+    title: "Agent context and loop control",
+    note: "Most of the burn is context that grows. Guard the loop, compact the transcript, and load a few tools per step.",
+  },
+  {
+    meta: "Week 05",
+    title: "Where inference runs",
+    note: "Choose a managed API or a serving cluster. Budgets, fallbacks, disaggregated prefill and decode, and a KV cache that can leave the GPU.",
+  },
 ];
 
 const faqs = [
   {
     q: "What is the difference between the two courses?",
-    a: "AI Inference Infra Engineering and Systems Design is an engineering-heavy, 9-week build of the inference stack: engines, kernels, KV cache, Kubernetes, GPU communication, and datacenter power and cooling. AI Inference for FDE & PM Roles (Token Economics) is a 5-week course on the economics of AI in production: quoting, budgets, routing, agent context, and where inference runs. One teaches you to build and operate the serving system. The other teaches you to price, size, and choose it.",
+    a: "AI Inference Infra Engineering and Systems Design is nine weeks building the serving stack, from the engine to the power plant. AI Inference for FDE & PM Roles is five weeks on quoting, budgets, routing, and where inference runs.",
   },
   {
     q: "Who should take AI Inference Infra Engineering and Systems Design?",
-    a: "ML infrastructure, inference systems, senior backend, and platform engineers, plus technical leads who run or build LLM serving fleets and want to understand vLLM, SGLang, KV cache, Kubernetes, and GPU clusters from the inside.",
+    a: "ML infrastructure, inference, backend, and platform engineers who run LLM serving fleets and want vLLM, SGLang, and the GPU cluster from the inside.",
   },
   {
     q: "Who should take AI Inference for FDE & PM Roles?",
-    a: "Forward-deployed engineers, AI product managers, technical leads, founders, and consultants who scope, quote, and budget AI applications and need to reason about token cost, latency, and self-hosting tradeoffs.",
+    a: "Forward-deployed engineers, product managers, leads, founders, and consultants who have to price and budget an AI application.",
   },
   {
     q: "Does AI Inference Infra Engineering and Systems Design help with the NVIDIA AI Infrastructure Certification (NCP-AII) exam?",
-    a: "Yes. Students in the flagship cohort are actively sitting for the NVIDIA AI Infrastructure Certification (NCP-AII) exam, and the course covers the NCP-AII syllabus across GPU architecture, serving internals, networking and collectives, observability and DCGM, and datacenter infrastructure.",
+    a: "Yes. The flagship cohort covers GPU architecture, serving internals, networking and collectives, observability and DCGM, and datacenter infrastructure on the NCP-AII syllabus.",
   },
   {
     q: "Can my company enroll a team?",
-    a: "Yes. Companies already send teams: in the 2026 Maven Impact Report, my courses ranked in the Top 15% of Corporate Favorites for companies sending teams. Enroll through Maven at https://maven.com/goabiaryan.",
+    a: "Yes. In the 2026 Maven Impact Report the courses ranked in the top 15% of Corporate Favorites. Enroll a team on Maven.",
   },
   {
     q: "Are the courses live?",
-    a: "Yes. Both are live cohorts on Maven. The next AI Inference Infra Engineering and Systems Design cohort runs Feb 5 – Apr 7, 2027, and the next AI Inference for FDE & PM Roles cohort runs Jan 11 – Feb 21, 2027.",
+    a: "Yes. AI Inference Infra Engineering and Systems Design runs Feb 5 – Apr 7, 2027. The FDE and PM cohort runs Jan 11 – Feb 21, 2027.",
   },
   {
     q: "Are there free lessons before I enroll?",
-    a: "Yes. I run six free Maven Lightning Lessons: The Future of LLM Serving, How to do Observability right?, How much will my model cost? Napkin Maths 101, What happens when you make an LLM call?, Whats next for AI Engineers?, and AI Careers in 2025+: What No One's Telling You. Across those six lessons, 1,931 people signed up.",
+    a: "Yes. Six free Lightning Lessons, with 1,931 signups: serving, observability, napkin cost maths, an LLM call, what is next, and AI careers.",
   },
   {
     q: "Who teaches the courses?",
-    a: "I do. I'm Abi Aryan, an AI inference infrastructure engineer, founder of Joule, faculty at a16z Academy, and author of LLMOps (O'Reilly) and GPU Engineering: AI Inference and System Design (Packt, 2027).",
+    a: "Abi Aryan. Inference infrastructure engineer, founder of Joule, faculty at a16z Academy, author of LLMOps and GPU Engineering (Packt, 2027).",
   },
 ];
 
@@ -63,9 +115,9 @@ const coursesJsonLd = {
     {
       "@type": "Course",
       name: "AI Inference Infra Engineering and Systems Design",
-      url: "https://maven.com/goabiaryan/inferencing",
-      provider: { "@type": "Organization", name: "Maven", url: "https://maven.com/goabiaryan" },
-      instructor: { "@type": "Person", name: "Abi Aryan", url: "https://abiaryan.com" },
+      url: site.links.maven,
+      provider: { "@type": "Organization", name: "Maven", url: site.links.mavenProfile },
+      instructor: { "@type": "Person", name: "Abi Aryan", url: site.url },
       courseMode: "online",
       timeRequired: "P9W",
       startDate: "2027-02-05",
@@ -91,9 +143,9 @@ const coursesJsonLd = {
     {
       "@type": "Course",
       name: "AI Inference for FDE & PM Roles (Token Economics)",
-      url: "https://maven.com/goabiaryan/inferencing-intro",
-      provider: { "@type": "Organization", name: "Maven", url: "https://maven.com/goabiaryan" },
-      instructor: { "@type": "Person", name: "Abi Aryan", url: "https://abiaryan.com" },
+      url: site.links.mavenIntro,
+      provider: { "@type": "Organization", name: "Maven", url: site.links.mavenProfile },
+      instructor: { "@type": "Person", name: "Abi Aryan", url: site.url },
       courseMode: "online",
       timeRequired: "P5W",
       startDate: "2027-01-11",
@@ -121,111 +173,208 @@ const coursesJsonLd = {
 ---
 
 <Base
-  title="AI Inference Engineering Courses · Abi Aryan (Maven)"
+  title="AI Inference Infra Engineering and Systems Design · Abi Aryan (Maven)"
   exactTitle
-  wide
   description="Live AI inference courses by Abi Aryan on Maven: 9-week AI Inference Infra Engineering and Systems Design for LLM serving engineers, and 5-week AI Inference for FDE & PM Roles on token economics. Rated 4.8/5."
   jsonLd={coursesJsonLd}
 >
-  <section class="page courses">
-    <div class="prose">
-      <h1>AI Inference Courses by Abi Aryan</h1>
-      <p>Why do most AI courses stop at loading a model and calling it serving?</p>
-      <p>
-        Because production inference is a coupled systems problem. CUDA kernels, KV cache memory layout, batching, network fabrics, Kubernetes scheduling, and datacenter power all decide how many tokens a cluster actually serves. I teach that whole stack, from the first request to the power grid.
-      </p>
-      <p>I teach two live cohort courses on Maven:</p>
-      <ul>
-        <li>
-          AI Inference Infra Engineering and Systems Design: a 9-week, hands-on cohort for engineers who build, tune, and operate LLM serving systems. Next live cohort: Feb 5 – Apr 7, 2027. $2,999. (Enroll: <a href="https://maven.com/goabiaryan/inferencing">https://maven.com/goabiaryan/inferencing</a>)
-        </li>
-        <li>
-          AI Inference for FDE &amp; PM Roles (Token Economics): a 5-week cohort on the economics of AI in production for forward-deployed engineers, product managers, technical leads, founders, and consultants. Next live cohort: Jan 11 – Feb 21, 2027. $2,200. (Enroll: <a href="https://maven.com/goabiaryan/inferencing-intro">https://maven.com/goabiaryan/inferencing-intro</a>)
-        </li>
-      </ul>
+  <section class="about-split">
+    <div class="about-copy">
+      <p class="label">Courses</p>
+      <h1>AI Inference Infra Engineering and Systems Design</h1>
+      <p class="lede">Why do most AI courses stop at loading a model and calling it serving?</p>
+      <div class="prose">
+        <p>
+          Because production inference is a coupled systems problem. CUDA kernels, KV cache, batching, network fabrics, Kubernetes, and datacenter power decide how many tokens a cluster actually serves. I teach that stack, from the first request to the power grid.
+        </p>
+        <p>
+          Two live cohorts on Maven. “An incredibly rewarding journey from inference basics all the way to production-grade clusters.” From a Maven student review, October 2026.
+        </p>
+      </div>
+    </div>
+    <div class="about-aside">
+      <aside class="stack" aria-label="2026 Maven Impact Report">
+        <p class="label">2026 Maven Impact Report</p>
+        <ol>
+          <li>
+            <span class="n">01</span>
+            <div>
+              <span class="layer">Top 15% corporate favorite</span>
+              <ul class="chips"><li>Companies sending teams</li></ul>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div>
+              <span class="layer">133 students</span>
+              <ul class="chips"><li>96 cities</li><li>24 countries</li></ul>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div>
+              <span class="layer">4.8 / 5</span>
+              <ul class="chips"><li>3 cohorts</li></ul>
+            </div>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <div>
+              <span class="layer">1,931 signups</span>
+              <ul class="chips"><li>6 lightning lessons</li></ul>
+            </div>
+          </li>
+          <li>
+            <span class="n">→</span>
+            <div><a class="layer" href="#infra">AI Inference Infra Engineering and Systems Design</a></div>
+          </li>
+          <li>
+            <span class="n">→</span>
+            <div><a class="layer" href="#token">FDE &amp; PM Roles</a></div>
+          </li>
+          <li>
+            <span class="n">→</span>
+            <div><a class="layer" href="#faq">Questions</a></div>
+          </li>
+          <li>
+            <span class="n">→</span>
+            <div><a class="layer" href={site.links.mavenProfile}>Maven profile</a></div>
+          </li>
+        </ol>
+      </aside>
+    </div>
+  </section>
 
-      <h2>Results from the 2026 Maven Impact Report</h2>
-      <figure class="impact-report">
-        <img
-          src="/assets/courses/maven-impact-2026.jpg"
-          alt="2026 Maven Impact Report for Abi Aryan. Corporate Favorite: top 15% for companies sending teams. Students enrolled: 133 in 96 cities and 24 countries. Average rating: 4.8/5 across 3 cohorts. Lightning Lesson signups: 1,931 across 6 lessons."
-          width="819"
-          height="1024"
-        />
-      </figure>
-      <ul>
-        <li>Corporate Favorite: Top 15% for companies sending teams</li>
-        <li>Students enrolled: 133 engineers across 96 cities and 24 countries</li>
-        <li>Average rating: 4.8 / 5 across 3 cohorts</li>
-        <li>Lightning Lesson signups: 1,931 across 6 lessons</li>
+  <div class="home-split">
+    <section class="section home-pane home-built" id="infra">
+      <div class="section-head">
+        <h2>AI Inference Infra Engineering and Systems Design</h2>
+        <a class="label" href={site.links.maven}>Enroll →</a>
+      </div>
+      <p>Nine weeks. Build, tune, and operate the serving system, from the engine to the rack.</p>
+      <ul class="chips">
+        <li>9 weeks</li>
+        <li>Feb 5 – Apr 7, 2027</li>
+        <li>$2,999</li>
+        <li>vLLM</li>
+        <li>KV cache</li>
+        <li>Kubernetes</li>
+        <li>NCCL</li>
       </ul>
-      <blockquote>
-        <p>"An incredibly rewarding journey from inference basics all the way to production-grade clusters. Abi's approach to untangling tough concepts made all the difference." From a Maven student review, October 2026.</p>
-      </blockquote>
-      <p>My Maven profile: <a href="https://maven.com/goabiaryan">https://maven.com/goabiaryan</a></p>
-
-      <h2>Course 1: AI Inference Infra Engineering and Systems Design</h2>
-      <p>
-        Most engineers load models with Hugging Face, serve something basic, and get stuck on cost, latency, or scale. In this course you stop treating vLLM and SGLang as black boxes and build the stack from the metal up.
-      </p>
-      <p>
-        Over nine weeks you break a naive serving loop under load. You write a working inference engine with PagedAttention and continuous batching from scratch. You tune prefill and decode budgets, speculative decoding, and prefix caching under real streaming traffic. You deploy admission control and earliest-deadline-first queues on k3s. You split prefill and decode across GPUs over NVLink, RDMA, and InfiniBand, benchmark NCCL collectives, and trace how spine-leaf fabrics, PFC, and ECN govern tail latency. Then you connect the serving plane to the physical plant (DCGM, Prometheus, Grafana, PUE, DCIM, and EPMS) and ship the cluster with Terraform and Ansible.
-      </p>
-      <figure>
-        <img
-          src="/assets/courses/flagship-syllabus.jpg"
-          alt="AI Inference Infra Engineering and Systems Design, 9-week live cohort. Weeks 1-2: Naive servers and inside vLLM. Week 3: Build an inference engine from scratch. Week 4: Architecture and production bottlenecks. Week 5: Gateway tuning and Ray parallelism. Week 6: Queues, admission control and routing on k3s. Week 7: Disaggregated prefill and decode. Week 8: GPU-to-grid datacenter systems. Week 9: Capstone demo. Aligned to NVIDIA NCP-AII."
-          width="704"
-          height="1024"
-        />
-      </figure>
-      <h3>Full 9-week syllabus</h3>
-      <ul>
-        {flagshipWeeks.map((item) => <li>{item}</li>)}
+    </section>
+    <section class="section home-pane home-measured" id="token">
+      <div class="section-head">
+        <h2>AI Inference for FDE &amp; PM Roles</h2>
+        <a class="label" href={site.links.mavenIntro}>Enroll →</a>
+      </div>
+      <p>Five weeks. Five architectures. The economics of AI in production.</p>
+      <ul class="chips">
+        <li>5 weeks</li>
+        <li>Jan 11 – Feb 21, 2027</li>
+        <li>$2,200</li>
+        <li>Quoting</li>
+        <li>Budgets</li>
+        <li>Routing</li>
+        <li>Self-hosting</li>
       </ul>
-      <h3>NVIDIA AI Infrastructure Certification (NCP-AII) alignment</h3>
-      <p>
-        Students in AI Inference Infra Engineering and Systems Design are actively sitting for the <a href="https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/">NVIDIA AI Infrastructure Certification (NCP-AII)</a> exam. The course covers the NCP-AII syllabus end to end across GPU architecture, serving internals, networking and collectives, observability and DCGM, and datacenter infrastructure. If you are preparing for the NCP-AII exam, this cohort is a practical exam-prep pathway alongside hands-on production inference systems design.
-      </p>
-      <h3>Who this course is for</h3>
-      <p>
-        ML infrastructure engineers, inference systems engineers, senior backend and platform engineers, and technical leads running or building high-throughput LLM serving fleets. If you want prompt tips, skip this course. If you want to own every millisecond from request arrival to rack power, you belong here.
-      </p>
-      <p>Enroll on Maven: <a href="https://maven.com/goabiaryan/inferencing">https://maven.com/goabiaryan/inferencing</a></p>
+    </section>
+  </div>
 
-      <h2>Course 2: AI Inference for FDE &amp; PM Roles (Token Economics)</h2>
-      <p>5 weeks. 5 architectures. The economics of AI in production.</p>
-      <p>
-        AI applications are an economic system. This course teaches forward-deployed engineers, AI product managers, technical leads, founders, and consultants to quote workloads from measured cost distributions, enforce budgets across many agents, route between SLMs and LLMs, cut agent token burn, and decide when self-hosting pays off. You leave with a working cost model for your application and a capstone inference plan you can reuse with your next client or product.
-      </p>
-      <figure>
-        <img
-          src="/assets/courses/token-economics-syllabus.jpg"
-          alt="AI Inference for FDE and PM Roles, live cohort. 5 weeks. 5 architectures. The economics of AI in production. Week 1: Token economics. Week 2: Caching and budgets. Week 3: Model choice and routing. Week 4: Agent context and loop control. Week 5: Where inference runs."
-          width="1024"
-          height="1020"
-        />
-      </figure>
-      <h3>Full 5-week syllabus</h3>
-      <ul>
-        {tokenWeeks.map((item) => <li>{item}</li>)}
-      </ul>
-      <h3>Who this course is for</h3>
-      <p>
-        Forward-deployed engineers, AI product managers, technical leads, founders, and consultants who have to price, budget, and defend AI workloads. If your job is to answer "how much will this AI application cost me?" with a measured number instead of a guess, this is your course.
-      </p>
-      <p>Enroll on Maven: <a href="https://maven.com/goabiaryan/inferencing-intro">https://maven.com/goabiaryan/inferencing-intro</a></p>
-
-      <h2>Frequently Asked Questions</h2>
+  <section class="section" id="infra-syllabus">
+    <div class="section-head">
+      <h2>9-week syllabus</h2>
+      <a class="label" href={site.links.maven}>Enroll →</a>
+    </div>
+    <ul class="list">
       {
-        faqs.map((item) => (
-          <>
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-          </>
+        flagshipWeeks.map((item) => (
+          <li>
+            <span class="meta">{item.meta}</span>
+            <div>
+              <span class="title">{item.title}</span>
+              <p class="note">{item.note}</p>
+            </div>
+          </li>
         ))
       }
+    </ul>
+  </section>
+
+  <section class="section" id="token-syllabus">
+    <div class="section-head">
+      <h2>5-week syllabus</h2>
+      <a class="label" href={site.links.mavenIntro}>Enroll →</a>
     </div>
+    <ul class="list">
+      {
+        tokenWeeks.map((item) => (
+          <li>
+            <span class="meta">{item.meta}</span>
+            <div>
+              <span class="title">{item.title}</span>
+              <p class="note">{item.note}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="who">
+    <div class="section-head">
+      <h2>Who it's for</h2>
+    </div>
+    <ul class="list">
+      <li>
+        <span class="meta">Infra</span>
+        <div>
+          <span class="title">Engineers who run the fleet</span>
+          <p class="note">ML infrastructure, inference systems, senior backend, and platform engineers, and technical leads. If you want prompt tips, skip it. If you want every millisecond from request to rack, start here.</p>
+        </div>
+      </li>
+      <li>
+        <span class="meta">FDE</span>
+        <div>
+          <span class="title">People who price the work</span>
+          <p class="note">Forward-deployed engineers, AI product managers, technical leads, founders, and consultants. Leave with a measured cost model, not a guess.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="ncp-aii">
+    <div class="section-head">
+      <h2>NVIDIA NCP-AII</h2>
+      <a class="label" href="https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/">Exam →</a>
+    </div>
+    <ul class="list">
+      <li>
+        <span class="meta">Exam</span>
+        <div>
+          <a class="title" href="https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/">NVIDIA AI Infrastructure Certification (NCP-AII)</a>
+          <p class="note">Students in the flagship cohort are sitting this exam. The course covers GPU architecture, serving internals, networking and collectives, observability and DCGM, and datacenter infrastructure.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <ul class="list">
+      {
+        faqs.map((item, i) => (
+          <li>
+            <span class="meta">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <span class="title">{item.q}</span>
+              <p class="note">{item.a}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="section" id="reviews">
@@ -236,7 +385,7 @@ const coursesJsonLd = {
     <div class="quotes">
       {
         reviews.map((item) => (
-          <blockquote class="card quote" id={`review-${item.name.toLowerCase()}`}>
+          <blockquote class="quote" id={`review-${item.name.toLowerCase()}`}>
             <p>“{item.quote}”</p>
             <footer>
               {item.name}

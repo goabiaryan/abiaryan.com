@@ -426,16 +426,18 @@ p {
   display: block;
 }
 
-.stack .chips {
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.28rem;
   list-style: none;
   margin: 0.28rem 0 0;
   padding: 0;
+  font-family: var(--mono);
 }
 
-.stack .chips li {
+.stack .chips li,
+.chips li {
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--muted);
@@ -582,24 +584,6 @@ p {
 
 .page h1 {
   max-width: 18ch;
-}
-
-.page.courses h1 {
-  max-width: 18em;
-}
-
-.page.courses .prose {
-  max-width: none;
-}
-
-.page.courses .prose figure {
-  max-width: 42rem;
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.page.courses .impact-report {
-  max-width: 28rem;
 }
 
 .investigation h1 {
