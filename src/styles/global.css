@@ -383,6 +383,19 @@ p {
   max-width: none;
 }
 
+.courses .track-fleet,
+.courses .track-price {
+  font-style: italic;
+}
+
+.courses .track-fleet {
+  color: var(--accent);
+}
+
+.courses .track-price {
+  color: var(--teal);
+}
+
 .about-aside {
   position: sticky;
   top: 1.2rem;

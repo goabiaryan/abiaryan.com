@@ -2,6 +2,14 @@
 import Base from "../layouts/Base.astro";
 import { reviews } from "../data/reviews";
 import { site } from "../data/site";
+import { externalLinkAttrs } from "../lib/links";
+
+type FaqPart = string | { text: string; href: string };
+
+function faqText(answer: string | FaqPart[]) {
+  if (typeof answer === "string") return answer;
+  return answer.map((part) => (typeof part === "string" ? part : part.text)).join("");
+}
 
 const flagshipWeeks = [
   {
@@ -93,11 +101,21 @@ const faqs = [
   },
   {
     q: "Can my company enroll a team?",
-    a: "Yes. In the 2026 Maven Impact Report the courses ranked in the top 15% of Corporate Favorites. Enroll a team on Maven.",
+    a: [
+      "Yes. In the 2026 Maven Impact Report the courses ranked in the top 15% of Corporate Favorites. ",
+      { text: "Enroll a team on Maven", href: site.links.mavenProfile },
+      ".",
+    ],
   },
   {
     q: "Are the courses live?",
-    a: "Yes. AI Inference Infra Engineering and Systems Design runs Feb 5 – Apr 7, 2027. The FDE and PM cohort runs Jan 11 – Feb 21, 2027.",
+    a: [
+      "Yes. ",
+      { text: "AI Inference Infra Engineering and Systems Design", href: site.links.maven },
+      " runs Feb 5 – Apr 7, 2027. The ",
+      { text: "FDE and PM cohort", href: site.links.mavenIntro },
+      " runs Jan 11 – Feb 21, 2027.",
+    ],
   },
   {
     q: "Are there free lessons before I enroll?",
@@ -165,7 +183,7 @@ const coursesJsonLd = {
       mainEntity: faqs.map((item) => ({
         "@type": "Question",
         name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
+        acceptedAnswer: { "@type": "Answer", text: faqText(item.a) },
       })),
     },
   ],
@@ -185,8 +203,9 @@ const coursesJsonLd = {
       <h1>Build the system, or price it.</h1>
       <p class="lede">Infrastructure engineers take the nine-week flagship. Forward-deployed engineers, product managers, founders, and consultants take the five-week course on what the work costs.</p>
       <div class="prose">
+        <p>Same teacher, two different tracks depending on where you sit in engineering and product!</p>
         <p>
-          Same teacher. Two buyers. One course is the serving stack, from the scheduler to the power plant. The other is the economics you can take into a customer meeting.
+          <em class="track-fleet">One course is the serving stack, from the scheduler to the power plant.</em> <em class="track-price">The other is the economics you can take into a customer meeting.</em>
         </p>
         <blockquote class="quote">
           <p>An incredibly rewarding journey from inference basics all the way to production-grade clusters.</p>
@@ -382,7 +401,21 @@ const coursesJsonLd = {
             <span class="meta">{String(i + 1).padStart(2, "0")}</span>
             <div>
               <span class="title">{item.q}</span>
-              <p class="note">{item.a}</p>
+              <p class="note">
+                {
+                  typeof item.a === "string"
+                    ? item.a
+                    : item.a.map((part) =>
+                        typeof part === "string" ? (
+                          part
+                        ) : (
+                          <a href={part.href} {...externalLinkAttrs(part.href)}>
+                            {part.text}
+                          </a>
+                        )
+                      )
+                }
+              </p>
             </div>
           </li>
         ))
