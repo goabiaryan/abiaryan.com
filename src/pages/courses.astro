@@ -6,71 +6,71 @@ import { site } from "../data/site";
 const flagshipWeeks = [
   {
     meta: "Week 01–02",
-    title: "Naive servers and inside vLLM",
-    note: "Compare llama.cpp, a hand-written FastAPI server, RelayServe, and LiteLLM under load. Break the naive server, then dissect vLLM's scheduler, PagedAttention, and KV cache manager on GPU.",
+    title: "Naive servers, then vLLM",
+    note: "Same prompt, four servers: llama.cpp, FastAPI, RelayServe, LiteLLM. Break the naive one. Then open vLLM and look at the scheduler, PagedAttention, and the KV cache.",
   },
   {
     meta: "Week 03",
     title: "Build an inference engine",
-    note: "Implement block allocation, continuous batching, preemption, swapping, and prefix sharing in smol-vllm, then diff it against production vLLM.",
+    note: "Write it in smol-vllm. Blocks, continuous batching, preemption, prefix sharing. Then diff your engine against production vLLM.",
   },
   {
     meta: "Week 04",
-    title: "Architecture and bottlenecks",
-    note: "Map latency budgets, memory ceilings, and burstiness from a single node to a multi-replica deployment.",
+    title: "Where it actually gets slow",
+    note: "Latency budgets, memory ceilings, bursty traffic. One GPU, then a fleet.",
   },
   {
     meta: "Week 05",
-    title: "Gateway tuning and Ray",
-    note: "A/B test chunked prefill, prefix caching, speculative decoding, and beam search behind nginx and FastAPI. Scale with Ray tensor, pipeline, data, context, and expert parallelism.",
+    title: "Tune the gateway. Scale with Ray.",
+    note: "Chunked prefill, prefix caching, speculative decoding, behind nginx and FastAPI. Then tensor, pipeline, and expert parallelism on Ray.",
   },
   {
     meta: "Week 06",
-    title: "Queues and routing on k3s",
-    note: "Earliest-deadline-first queues, reject what the cluster cannot meet, and route by prefix overlap. Operate k3s with HAMi, KEDA, and Mooncake.",
+    title: "Who gets a GPU",
+    note: "Deadlines, admission control, prefix routing. Run it on k3s with HAMi, KEDA, and Mooncake.",
   },
   {
     meta: "Week 07",
-    title: "Prefill, decode, and the fabric",
-    note: "Split prefill and decode, spill KV to CPU, and benchmark NVLink, InfiniBand, RoCE, NCCL, NIXL, and Mooncake.",
+    title: "Prefill, decode, and the wire",
+    note: "Split prefill and decode. Move the KV cache. Time it on NVLink, InfiniBand, RoCE, and NCCL.",
   },
   {
     meta: "Week 08",
-    title: "GPU to grid",
-    note: "Provision Lambda with Terraform and the cluster with Ansible. Trace spine-leaf, DCGM, Prometheus, Grafana, PUE, DCIM, and EPMS.",
+    title: "From the GPU to the grid",
+    note: "Terraform and Ansible stand the cluster up. DCGM, Prometheus, and Grafana tell you what the GPUs, the power, and the cooling are doing.",
   },
   {
     meta: "Week 09",
     title: "Capstone",
-    note: "Design, benchmark, and present an end-to-end production LLM inference system.",
+    note: "One production inference system. You design it, benchmark it, and present it.",
   },
 ];
 
 const tokenWeeks = [
   {
     meta: "Week 01",
-    title: "Token economics",
-    note: "Quote from a measured pilot, not a guess. Sample real tasks, trace cost, and price P50 to P99 per task.",
+    title: "What a task actually costs",
+    note: "Run a real pilot. Trace it. Come back with P50, P90, and P99 dollars per task.",
   },
   {
     meta: "Week 02",
-    title: "Caching and budgets",
-    note: "A gateway checks the budget before the call. Cache prompts and KV, then lower effort or stop as the ledger fills.",
+    title: "Cache it, then cap it",
+    note: "The gateway checks the budget before the model runs. Prompt cache and KV cache do the rest.",
   },
   {
     meta: "Week 03",
-    title: "Model choice and routing",
-    note: "Route across model tiers, rules first. A verifier passes the answer or escalates, and an eval gate decides when to step down.",
+    title: "Which model, and when",
+    note: "Small model first. A verifier catches the miss. Evals decide when you can step down a tier.",
   },
   {
     meta: "Week 04",
-    title: "Agent context and loop control",
-    note: "Most of the burn is context that grows. Guard the loop, compact the transcript, and load a few tools per step.",
+    title: "Agents burn context",
+    note: "Guard the loop. Compact the transcript. Load a few tools, not the whole catalog.",
   },
   {
     meta: "Week 05",
-    title: "Where inference runs",
-    note: "Choose a managed API or a serving cluster. Budgets, fallbacks, disaggregated prefill and decode, and a KV cache that can leave the GPU.",
+    title: "API, or your own cluster",
+    note: "Managed API or Kubernetes. Budgets, fallbacks, and a KV cache that can leave the GPU.",
   },
 ];
 
@@ -178,18 +178,20 @@ const coursesJsonLd = {
   description="Live AI inference courses by Abi Aryan on Maven: 9-week AI Inference Infra Engineering and Systems Design for LLM serving engineers, and 5-week AI Inference for FDE & PM Roles on token economics. Rated 4.8/5."
   jsonLd={coursesJsonLd}
 >
+  <div class="courses">
   <section class="about-split">
     <div class="about-copy">
-      <p class="label">Courses</p>
-      <h1>AI Inference Infra Engineering and Systems Design</h1>
-      <p class="lede">Why do most AI courses stop at loading a model and calling it serving?</p>
+      <p class="label">Two live cohorts</p>
+      <h1>Build the system, or price it.</h1>
+      <p class="lede">Infrastructure engineers take the nine-week flagship. Forward-deployed engineers, product managers, founders, and consultants take the five-week course on what the work costs.</p>
       <div class="prose">
         <p>
-          Because production inference is a coupled systems problem. CUDA kernels, KV cache, batching, network fabrics, Kubernetes, and datacenter power decide how many tokens a cluster actually serves. I teach that stack, from the first request to the power grid.
+          Same teacher. Two buyers. One course is the serving stack, from the scheduler to the power plant. The other is the economics you can take into a customer meeting.
         </p>
-        <p>
-          Two live cohorts on Maven. “An incredibly rewarding journey from inference basics all the way to production-grade clusters.” From a Maven student review, October 2026.
-        </p>
+        <blockquote class="quote">
+          <p>An incredibly rewarding journey from inference basics all the way to production-grade clusters.</p>
+          <footer>Maven student · October 2026</footer>
+        </blockquote>
       </div>
     </div>
     <div class="about-aside">
@@ -226,11 +228,17 @@ const coursesJsonLd = {
           </li>
           <li>
             <span class="n">→</span>
-            <div><a class="layer" href="#infra">AI Inference Infra Engineering and Systems Design</a></div>
+            <div>
+              <a class="layer" href="#infra">For engineers</a>
+              <ul class="chips"><li>Build the system</li></ul>
+            </div>
           </li>
           <li>
             <span class="n">→</span>
-            <div><a class="layer" href="#token">FDE &amp; PM Roles</a></div>
+            <div>
+              <a class="layer" href="#token">For FDEs and PMs</a>
+              <ul class="chips"><li>Price the work</li></ul>
+            </div>
           </li>
           <li>
             <span class="n">→</span>
@@ -246,16 +254,17 @@ const coursesJsonLd = {
   </section>
 
   <div class="home-split">
-    <section class="section home-pane home-built" id="infra">
+    <section class="section home-pane home-built flagship" id="infra">
+      <p class="label flagship-kicker">For infrastructure engineers</p>
       <div class="section-head">
         <h2>AI Inference Infra Engineering and Systems Design</h2>
-        <a class="label" href={site.links.maven}>Enroll →</a>
+        <a class="label flagship-kicker" href={site.links.maven}>Enroll →</a>
       </div>
-      <p>Nine weeks. Build, tune, and operate the serving system, from the engine to the rack.</p>
+      <p>You run the fleet. vLLM is still a black box, the tail is late, and the power bill shows up as an incident. In nine weeks you build the path yourself: scheduler, KV cache, Kubernetes, the fabric, and the plant. You leave able to operate the system.</p>
       <ul class="chips">
-        <li>9 weeks</li>
-        <li>Feb 5 – Apr 7, 2027</li>
-        <li>$2,999</li>
+        <li class="chip-strong">9 weeks</li>
+        <li class="chip-strong">Feb 5 – Apr 7, 2027</li>
+        <li class="chip-strong">$2,999</li>
         <li>vLLM</li>
         <li>KV cache</li>
         <li>Kubernetes</li>
@@ -263,15 +272,16 @@ const coursesJsonLd = {
       </ul>
     </section>
     <section class="section home-pane home-measured" id="token">
+      <p class="label">For FDEs, PMs, and founders</p>
       <div class="section-head">
         <h2>AI Inference for FDE &amp; PM Roles</h2>
         <a class="label" href={site.links.mavenIntro}>Enroll →</a>
       </div>
-      <p>Five weeks. Five architectures. The economics of AI in production.</p>
+      <p>You are the person in the room when someone asks what this AI application costs. A guess loses the deal. In five weeks you measure a real workload, put a budget on the request, route across model tiers, and decide when self-hosting pays. You leave with a number you can defend.</p>
       <ul class="chips">
-        <li>5 weeks</li>
-        <li>Jan 11 – Feb 21, 2027</li>
-        <li>$2,200</li>
+        <li class="chip-strong">5 weeks</li>
+        <li class="chip-strong">Jan 11 – Feb 21, 2027</li>
+        <li class="chip-strong">$2,200</li>
         <li>Quoting</li>
         <li>Budgets</li>
         <li>Routing</li>
@@ -280,10 +290,14 @@ const coursesJsonLd = {
     </section>
   </div>
 
-  <section class="section" id="infra-syllabus">
+  <div class="home-split syllabi">
+  <section class="section home-pane home-built flagship flagship-syllabus" id="infra-syllabus">
     <div class="section-head">
-      <h2>9-week syllabus</h2>
-      <a class="label" href={site.links.maven}>Enroll →</a>
+      <div>
+        <p class="label flagship-kicker">For infrastructure engineers</p>
+        <h2>9-week syllabus</h2>
+      </div>
+      <a class="label flagship-kicker" href={site.links.maven}>Enroll →</a>
     </div>
     <ul class="list">
       {
@@ -300,9 +314,12 @@ const coursesJsonLd = {
     </ul>
   </section>
 
-  <section class="section" id="token-syllabus">
+  <section class="section home-pane home-measured" id="token-syllabus">
     <div class="section-head">
-      <h2>5-week syllabus</h2>
+      <div>
+        <p class="label">For FDEs, PMs, and founders</p>
+        <h2>5-week syllabus</h2>
+      </div>
       <a class="label" href={site.links.mavenIntro}>Enroll →</a>
     </div>
     <ul class="list">
@@ -319,28 +336,24 @@ const coursesJsonLd = {
       }
     </ul>
   </section>
+  </div>
 
-  <section class="section" id="who">
-    <div class="section-head">
-      <h2>Who it's for</h2>
-    </div>
-    <ul class="list">
-      <li>
-        <span class="meta">Infra</span>
-        <div>
-          <span class="title">Engineers who run the fleet</span>
-          <p class="note">ML infrastructure, inference systems, senior backend, and platform engineers, and technical leads. If you want prompt tips, skip it. If you want every millisecond from request to rack, start here.</p>
-        </div>
-      </li>
-      <li>
-        <span class="meta">FDE</span>
-        <div>
-          <span class="title">People who price the work</span>
-          <p class="note">Forward-deployed engineers, AI product managers, technical leads, founders, and consultants. Leave with a measured cost model, not a guess.</p>
-        </div>
-      </li>
-    </ul>
-  </section>
+  <div class="home-split" id="who">
+    <section class="section home-pane home-built flagship">
+      <p class="label flagship-kicker">For infrastructure engineers</p>
+      <div class="section-head">
+        <h2>You run the fleet</h2>
+      </div>
+      <p>ML infrastructure, inference, backend, and platform engineers. You want the scheduler, the KV cache, Kubernetes, and the power plant in your hands.</p>
+    </section>
+    <section class="section home-pane home-measured">
+      <p class="label">For FDEs, PMs, and founders</p>
+      <div class="section-head">
+        <h2>You have to price the work</h2>
+      </div>
+      <p>Forward-deployed engineers, AI product managers, founders, and consultants. You need a measured cost, a budget, and a clear call on self-hosting.</p>
+    </section>
+  </div>
 
   <section class="section" id="ncp-aii">
     <div class="section-head">
@@ -397,4 +410,5 @@ const coursesJsonLd = {
       }
     </div>
   </section>
+  </div>
 </Base>

@@ -1528,6 +1528,157 @@ p {
   background: var(--paper-2);
 }
 
+.flagship-kicker {
+  color: var(--accent);
+}
+
+.list .meta.flagship-kicker {
+  color: var(--accent);
+}
+
+.home-pane > .label + .section-head h2 {
+  margin-top: 0;
+}
+
+.home-pane.flagship {
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.home-pane.flagship h2,
+.flagship-syllabus h2 {
+  color: var(--accent);
+}
+
+.courses .about-copy > .flagship-kicker::after {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  margin-top: 0.6rem;
+  background: var(--accent);
+}
+
+.courses .about-split h1,
+.courses .home-pane h2 {
+  text-wrap: balance;
+}
+
+.courses .about-split h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+  max-width: 14em;
+}
+
+.courses .home-pane .chip-strong {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.courses .flagship .chip-strong {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.courses .about-copy .quote {
+  margin-top: 1.4rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.courses > .section > .section-head {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.85rem;
+}
+
+.courses .section-head h2 {
+  margin: 0;
+}
+
+.courses .home-pane .section-head {
+  align-items: start;
+  gap: 1.2rem;
+}
+
+.courses .home-pane h2 {
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+}
+
+.courses .home-split > .section {
+  display: flex;
+  flex-direction: column;
+}
+
+.courses .syllabi {
+  margin-top: 0;
+}
+
+.courses .syllabi .section-head,
+.courses .syllabi .list {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.courses .syllabi .list span.title,
+.courses .syllabi .list a.title {
+  font-size: 1.08rem;
+}
+
+.courses .home-pane .chips {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.courses .home-pane .chips li {
+  font-size: 0.68rem;
+  padding: 0.16rem 0.48rem;
+}
+
+.courses .section-head > div > .label {
+  margin: 0 0 0.35rem;
+}
+
+.courses .stack ol li:nth-child(5) {
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+
+.courses .list li {
+  padding: 0.95rem 0;
+}
+
+.courses .list li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.courses .flagship-syllabus .list .meta {
+  color: var(--accent);
+}
+
+.courses .quote {
+  background: none;
+  border-radius: 0;
+  padding: 0.15rem 0 0.2rem;
+}
+
+.courses .quotes {
+  gap: 1.8rem 2.6rem;
+}
+
+.courses .quote p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.courses .quotes .quote {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.95rem;
+}
+
 .home-split .list li {
   padding: 0.7rem 0 0.65rem;
   border-top: 1px solid var(--rule);
