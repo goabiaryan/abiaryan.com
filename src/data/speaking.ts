@@ -10,7 +10,7 @@ export type Talk = {
 export const upcoming: Talk[] = [
   {
     date: "2026-10-24",
-    title: "AI Inference Engineering & Systems Design",
+    title: "AI Inference Infra Engineering and Systems Design",
     event: "Maven, next cohort, 24 Oct – 19 Dec",
     href: "https://maven.com/goabiaryan/inferencing",
     kind: "Course",

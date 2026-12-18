@@ -8,16 +8,16 @@ export const mavenSchool = {
 
 export const mavenCourses = [
   {
-    title: "AI Inference Engineering & Systems Design",
+    title: "AI Inference Infra Engineering and Systems Design",
     href: site.links.maven,
-    meta: "8 weeks",
-    note: "A highly rated masterclass for mid-to-senior engineers. Build the stack by hand. Next live cohort 24 Oct - 19 Dec 2026.",
+    meta: "9 weeks",
+    note: "Hands-on cohort for engineers who build, tune, and operate LLM serving systems. Next live cohort: Feb 5 – Apr 7, 2027. $2,999.",
   },
   {
-    title: "AI Inference for FDE and PM Roles",
+    title: "AI Inference for FDE & PM Roles (Token Economics)",
     href: site.links.mavenIntro,
-    meta: "Inferencing 101",
-    note: "A masterclass on what is happening inside the model, for FDE, PM, and adjacent technical roles.",
+    meta: "5 weeks",
+    note: "The economics of AI in production for forward-deployed engineers, product managers, technical leads, founders, and consultants. Next live cohort: Jan 11 – Feb 21, 2027. $2,200.",
   },
 ];
 

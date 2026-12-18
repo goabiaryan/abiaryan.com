@@ -64,7 +64,7 @@ export default defineConfig({
         const top =
           path === "/" ||
           path === "/about/" ||
-          path === "/teaching/" ||
+          path === "/courses/" ||
           path === "/books/" ||
           path === "/writing/" ||
           path === "/code/" ||
@@ -91,6 +91,7 @@ export default defineConfig({
     "/posts/game-ai": "/writing/game-ai/",
     "/posts/why-tensorlayer": "/writing/why-tensorlayer/",
     "/posts/associative-memory": "/writing/associative-memory/",
+    "/teaching/": "/courses/",
     "/advisory/gpu": "/advisory/retainer/",
     "/advisory/agents": "/advisory/retainer/",
   },

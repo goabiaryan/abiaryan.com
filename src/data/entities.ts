@@ -106,7 +106,7 @@ export const projects: Record<string, { href?: string; note: string; kind: strin
 };
 
 export const course = {
-  title: "AI Inference Engineering & Systems Design",
+  title: "AI Inference Infra Engineering and Systems Design",
   href: site.links.maven,
   note: "Highly rated Maven masterclass for mid-to-senior engineers. Eight weeks. Build the stack by hand.",
 };
@@ -115,7 +115,7 @@ export const books = {
   "GPU Engineering: AI Inference and System Design": {
     title: "GPU Engineering: AI Inference and System Design",
     href: "/books/",
-    note: "Packt. High-throughput inference serving from the gateway to bare metal: concurrency, multi-tenant isolation, control versus data plane, then fabric, silicon, compilers, and kernels. Almost finished. Launch is end of 2026 or early 2027.",
+    note: "Packt, 2027. High-throughput inference serving from the gateway to bare metal: concurrency, multi-tenant isolation, control versus data plane, then fabric, silicon, compilers, and kernels. Almost finished.",
   },
   LLMOps: {
     title: "LLMOps",

@@ -11,6 +11,7 @@ interface Props {
   image?: string;
   type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  exactTitle?: boolean;
 }
 
 const {
@@ -19,9 +20,16 @@ const {
   image = "/og.jpg?v=2",
   type = "website",
   jsonLd,
+  exactTitle = false,
 } = Astro.props;
 const withName = title ? `${title} · ${site.name}` : site.title;
-const pageTitle = withName.length <= 70 ? withName : title && title.length <= 70 ? title : site.title;
+const pageTitle = exactTitle
+  ? title || site.title
+  : withName.length <= 70
+    ? withName
+    : title && title.length <= 70
+      ? title
+      : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageAbs = new URL(image, site.url).href;
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];

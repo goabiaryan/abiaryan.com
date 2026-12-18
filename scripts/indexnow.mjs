@@ -7,7 +7,7 @@ const fallback = [
   "/about/",
   "/writing/",
   "/books/",
-  "/teaching/",
+  "/courses/",
   "/advisory/",
   "/advisory/diagnostic/",
   "/advisory/retainer/",

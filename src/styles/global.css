@@ -584,6 +584,15 @@ p {
   max-width: 18ch;
 }
 
+.page.courses h1 {
+  max-width: 18em;
+}
+
+.page.courses .impact-report {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
 .investigation h1 {
   max-width: 28ch;
 }

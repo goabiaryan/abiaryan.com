@@ -11,6 +11,18 @@
   status = 301
 
 [[redirects]]
+  from = "/teaching"
+  to = "/courses/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/teaching/"
+  to = "/courses/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/advisory/gpu"
   to = "/advisory/retainer/"
   status = 301

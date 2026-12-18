@@ -52,7 +52,7 @@ export const nav = [
   { href: "/about/", label: "About" },
   { href: "/writing/", label: "Writing" },
   { href: "/books/", label: "Books" },
-  { href: "/teaching/", label: "Teaching" },
+  { href: "/courses/", label: "Courses" },
   { href: "/advisory/", label: "Advisory" },
   { href: "/code/", label: "Code" },
   { href: "/speaking/", label: "Speaking" },

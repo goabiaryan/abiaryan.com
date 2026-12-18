@@ -19,7 +19,7 @@ I’ve also served as a reviewer for leading ML and NLP venues like NeurIPS, ACL
 I am the author of two books:
 
 - **LLMOps: Managing Large Language Models in Production** (O'Reilly, order your copy from Amazon)
-- Upcoming: **GPU Engineering for AI Systems** (Packt Publishing, releasing Autumn 2026, some chapters available in early release soon!). 
+- Upcoming: **GPU Engineering: AI Inference and System Design** (Packt, 2027). 
 
 In the meantime, many people keep asking me for resources on GPU Engineering, I also collated some resources here on [gpuengineering.com](https://gpuengineering.com/) for beginners to get started. 
 

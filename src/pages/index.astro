@@ -89,7 +89,7 @@ import { reviews, mentoring } from "../data/reviews";
     <section class="section">
       <div class="section-head">
         <h2>From the cohorts</h2>
-        <a class="label" href="/teaching/#reviews">See the full reviews →</a>
+        <a class="label" href="/courses/#reviews">See the courses</a>
       </div>
       <div class="quotes">
         {
@@ -100,7 +100,7 @@ import { reviews, mentoring } from "../data/reviews";
                 {item.name}
                 {item.role ? ` · ${item.role}` : ""}
                 {item.cohort ? ` · ${item.cohort}` : ""}
-                <a class="review-more" href={`/teaching/#review-${item.name.toLowerCase()}`}>See the full review →</a>
+                <a class="review-more" href={`/courses/#review-${item.name.toLowerCase()}`}>See the full review</a>
               </footer>
             </blockquote>
           ))
@@ -140,7 +140,7 @@ import { reviews, mentoring } from "../data/reviews";
           <span class="meta">Books</span>
           <a class="title" href="/books/">LLMOps: Managing Large Language Models in Production, and GPU Engineering: AI Inference and System Design</a>
           <p class="note">
-            My book LLMOps: Managing Large Language Models in Production, published in 2025, was translated into Korean, Japanese, Russian, and Simplified Chinese (yay!). My upcoming book GPU Engineering: AI Inference and System Design is almost finished, launch is end of 2026 or early 2027.
+            My book LLMOps: Managing Large Language Models in Production, published in 2025, was translated into Korean, Japanese, Russian, and Simplified Chinese (yay!). My upcoming book GPU Engineering: AI Inference and System Design (Packt, 2027) is almost finished.
           </p>
           <p class="note"><a href="/books/">See the books</a></p>
         </li>
