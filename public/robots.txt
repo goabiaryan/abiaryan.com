@@ -81,4 +81,5 @@ User-agent: *
 Allow: /
 Disallow: /*.mp4
 
+Sitemap: https://abiaryan.com/sitemap.xml
 Sitemap: https://abiaryan.com/sitemap-index.xml

@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const DIST = "dist";
@@ -28,3 +28,5 @@ for (const file of files) {
   });
   if (next !== html) await writeFile(file, next);
 }
+
+await copyFile(path.join(DIST, "sitemap-index.xml"), path.join(DIST, "sitemap.xml"));
