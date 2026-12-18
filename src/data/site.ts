@@ -1,9 +1,9 @@
 export const site = {
   name: "Abi Aryan",
   url: "https://abiaryan.com",
-  title: "Abi Aryan · AI Infrastructure Engineer, Inference Systems",
+  title: "Abi Aryan · AI Inference Engineer and Educator",
   description:
-    "Hi, I am Abi. I build inference systems for data centers, neoclouds, and hyperscalers. Founder of Joule. I teach on Maven.",
+    "AI inference engineer and educator building at the intersection of compute, power, and cost. I make AI infrastructure cheaper to run and easier to learn.",
   doctorate: {
     title: "Doctoral research in datacenter hardware-software co-design",
     statement:

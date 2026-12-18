@@ -37,10 +37,7 @@ const imageAbs = new URL(image, site.url).href;
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const payloads = [...identityJsonLd, ...extra];
 const isHome = Astro.url.pathname.replace(/\/+$/, "") === "";
-const socialDescription =
-  isHome || description === site.description
-    ? "AI Infrastructure Engineer building inference systems for data centers, neoclouds, and hyperscalers."
-    : description;
+const socialDescription = description;
 ---
 
 <!doctype html>

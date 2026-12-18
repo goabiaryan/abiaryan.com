@@ -17,7 +17,7 @@ export const personJsonLd = {
   name: author.name,
   url: author.url,
   jobTitle: author.role,
-  description: `${site.description} Founder of Joule.`,
+  description: site.description,
   sameAs: author.sameAs,
   knowsAbout: [
     ...author.focus,
